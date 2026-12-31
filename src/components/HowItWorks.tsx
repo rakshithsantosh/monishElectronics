@@ -1,15 +1,15 @@
 const STEPS = [
   {
     number: "01",
-    title: "Send a photo or video on WhatsApp",
+    title: "Message us on WhatsApp",
     description:
-      "Tell us what the TV is doing. A short phone video or photo of the screen helps us prepare.",
+      "Tell us what your TV is doing and whether you prefer a home visit or shop drop-off.",
   },
   {
     number: "02",
     title: "We check the TV and quote",
     description:
-      "We inspect the TV at your home or our K G Nagar shop and give you a clear total price.",
+      "We inspect the TV in person at your home or our K G Nagar shop and give you a clear total price.",
   },
   {
     number: "03",

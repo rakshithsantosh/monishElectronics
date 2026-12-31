@@ -33,7 +33,7 @@ export function CostSection() {
             <div className="mt-6">
               <WhatsAppLink
                 location="cost"
-                label="Ask for an estimate on WhatsApp"
+                label="Book a TV check-up on WhatsApp"
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#25D366] px-5 py-3 text-base font-bold text-[#10141C] transition-colors duration-150 hover:bg-[#20BD5A] sm:w-auto"
               />
             </div>
@@ -80,8 +80,8 @@ export function CostSection() {
                       aria-hidden="true"
                     />
                     <span>
-                      Share your TV&apos;s symptom and model on WhatsApp for an
-                      initial idea.
+                      Message us on WhatsApp with your TV&apos;s symptom and
+                      area to book a check-up.
                     </span>
                   </li>
                   <li className="flex gap-2.5">

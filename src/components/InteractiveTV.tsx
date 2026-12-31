@@ -58,15 +58,16 @@ const FAULT_OPTIONS: FaultOption[] = [
     id: "other",
     label: "Something else",
     buttonLabel: "Chat about your TV issue",
-    explanation: "Send us a photo or video and we'll take a look.",
+    explanation:
+      "Tell us what you're seeing on WhatsApp and we'll arrange a check-up.",
   },
 ];
 
-type ScreenPhase = "healthy" | "fault" | "recovering";
+type ScreenPhase = "healthy" | "fault" | "repairing";
 
 export function InteractiveTV() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { amount: 0.2 });
+  const isInView = useInView(containerRef, { amount: 0.15 });
   const shouldReduceMotion = useReducedMotion();
 
   const [selectedFault, setSelectedFault] = useState<FaultOption | null>(null);
@@ -103,10 +104,10 @@ export function InteractiveTV() {
 
     setPhase("fault");
     timerRef.current = setTimeout(() => {
-      setPhase("recovering");
+      setPhase("repairing");
       recoverTimerRef.current = setTimeout(() => {
         setPhase("healthy");
-      }, 350);
+      }, 650);
     }, 1500);
   };
 
@@ -121,13 +122,13 @@ export function InteractiveTV() {
       setActiveVisualFault("flicker");
       setPhase("fault");
       timerRef.current = setTimeout(() => {
-        setPhase("recovering");
+        setPhase("repairing");
         recoverTimerRef.current = setTimeout(() => {
           setPhase("healthy");
           setActiveVisualFault(null);
-        }, 350);
-      }, 900);
-    }, 650);
+        }, 650);
+      }, 950);
+    }, 600);
 
     return () => {
       clearTimeout(startDelay);
@@ -163,29 +164,27 @@ export function InteractiveTV() {
     size: selectedSize || undefined,
   });
 
-  const ctaLabel =
-    selectedFault && phase !== "fault"
-      ? selectedFault.buttonLabel
-      : selectedFault
-        ? selectedFault.buttonLabel
-        : "Chat on WhatsApp";
+  const ctaLabel = selectedFault
+    ? selectedFault.buttonLabel
+    : "Chat on WhatsApp";
 
   const showFaultOverlay =
     isInView && phase === "fault" && activeVisualFault !== null;
+  const isRepairing = isInView && phase === "repairing";
   const standbyRed = showFaultOverlay && activeVisualFault === "wont-turn-on";
 
   return (
     <div
       ref={containerRef}
-      className="mt-6 grid w-full gap-6 lg:mt-8 lg:grid-cols-12 lg:items-start lg:gap-10"
+      className="mt-5 grid w-full gap-5 lg:mt-8 lg:grid-cols-12 lg:items-start lg:gap-10"
     >
-      {/* Left column: Realistic HTML/CSS/SVG TV */}
-      <div className="min-w-0 w-full lg:col-span-7">
-        <div className="relative mx-auto max-w-2xl">
+      {/* Left column: Compact sticky TV on mobile (~40% smaller), full size on desktop */}
+      <div className="sticky top-2 z-30 min-w-0 w-full rounded-xl bg-[#EEF1F5]/95 py-1.5 backdrop-blur-xs lg:static lg:col-span-7 lg:bg-transparent lg:py-0 lg:backdrop-blur-none">
+        <div className="mx-auto max-w-[235px] sm:max-w-[320px] lg:max-w-2xl">
           {/* TV Outer Bezel */}
-          <div className="relative rounded-[14px] border-[3px] border-[#1A202C] bg-[#10141C] p-2.5 shadow-[0_18px_40px_-18px_rgba(16,20,28,0.35)] sm:p-3.5">
+          <div className="relative rounded-[12px] border-[2px] border-[#1A202C] bg-[#10141C] p-1.5 shadow-[0_14px_30px_-14px_rgba(16,20,28,0.35)] sm:rounded-[14px] sm:border-[3px] sm:p-2.5 lg:p-3.5">
             {/* Screen Viewport (16:9) */}
-            <div className="relative aspect-video w-full overflow-hidden rounded-[6px] bg-[#0B0E14]">
+            <div className="relative aspect-video w-full overflow-hidden rounded-[5px] bg-[#0B0E14] sm:rounded-[6px]">
               {/* Healthy Restored Picture (Original Abstract CSS/SVG Scene) */}
               <motion.div
                 className="absolute inset-0"
@@ -231,14 +230,23 @@ export function InteractiveTV() {
                     </linearGradient>
                   </defs>
                   <rect width="800" height="450" fill="url(#skyGrad)" />
-                  {/* Geometric sun & halo */}
+                  {/* Geometric sun & animated halo */}
                   <circle cx="590" cy="135" r="72" fill="#FFD23F" />
-                  <circle
+                  <motion.circle
                     cx="590"
                     cy="135"
                     r="105"
                     fill="#FFD23F"
-                    opacity="0.22"
+                    animate={
+                      shouldReduceMotion || !isInView || showFaultOverlay
+                        ? { opacity: 0.22, scale: 1 }
+                        : { opacity: [0.18, 0.32, 0.18], scale: [1, 1.06, 1] }
+                    }
+                    transition={{
+                      duration: 4,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
                   />
                   {/* Abstract horizon waves */}
                   <path
@@ -283,16 +291,16 @@ export function InteractiveTV() {
               {/* Fault 1: Sound but no picture (moving sound bars over nearly black screen) */}
               {showFaultOverlay && activeVisualFault === "sound-no-picture" ? (
                 <div
-                  className="absolute inset-0 flex items-end justify-center bg-[#07090D]/80 pb-6"
+                  className="absolute inset-0 flex items-end justify-center bg-[#07090D]/80 pb-3 sm:pb-6"
                   aria-hidden="true"
                 >
-                  <div className="flex items-end gap-1.5">
+                  <div className="flex items-end gap-1 sm:gap-1.5">
                     {[18, 34, 24, 42, 28, 38, 20].map((h, i) => (
                       <motion.span
                         key={i}
-                        className="w-2 rounded-t bg-[#25D366]"
-                        initial={{ height: 8 }}
-                        animate={{ height: [8, h, 12, h * 0.7] }}
+                        className="w-1.5 rounded-t bg-[#25D366] sm:w-2"
+                        initial={{ height: 6 }}
+                        animate={{ height: [6, h, 10, h * 0.7] }}
                         transition={{
                           duration: 0.75,
                           repeat: Infinity,
@@ -359,12 +367,23 @@ export function InteractiveTV() {
                   className="absolute inset-0 flex flex-col items-center justify-center bg-[#1A2233] text-center"
                   aria-hidden="true"
                 >
-                  <div className="rounded-md border border-[#FFFFFF]/25 bg-[#10141C]/80 px-5 py-2.5">
-                    <p className="font-mono text-sm font-semibold tracking-widest text-[#FFFFFF]">
+                  <div className="rounded-md border border-[#FFFFFF]/25 bg-[#10141C]/80 px-3 py-1.5 sm:px-5 sm:py-2.5">
+                    <p className="font-mono text-xs font-semibold tracking-widest text-[#FFFFFF] sm:text-sm">
                       NO SIGNAL
                     </p>
                   </div>
                 </div>
+              ) : null}
+
+              {/* Repairing sweep beam */}
+              {isRepairing && !shouldReduceMotion ? (
+                <motion.div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-[#25D366]/70 to-transparent"
+                  initial={{ x: "-100%" }}
+                  animate={{ x: "550%" }}
+                  transition={{ duration: 0.65, ease: "easeInOut" }}
+                />
               ) : null}
 
               {/* Subtle glass reflection */}
@@ -375,13 +394,15 @@ export function InteractiveTV() {
             </div>
 
             {/* Bottom Bezel Trim + Standby LED */}
-            <div className="mt-2 flex items-center justify-between px-2">
-              <span className="h-1 w-10 rounded-full bg-[#2D3748]" />
+            <div className="mt-1.5 flex items-center justify-between px-1.5 sm:mt-2 sm:px-2">
+              <span className="h-1 w-8 rounded-full bg-[#2D3748] sm:w-10" />
               <span
-                className={`h-2 w-2 rounded-full transition-colors duration-200 ${
+                className={`h-1.5 w-1.5 rounded-full transition-colors duration-200 sm:h-2 sm:w-2 ${
                   standbyRed
                     ? "bg-[#EF4444] shadow-[0_0_6px_#EF4444]"
-                    : "bg-[#25D366]"
+                    : isRepairing
+                      ? "bg-[#FFD23F] shadow-[0_0_6px_#FFD23F]"
+                      : "bg-[#25D366]"
                 }`}
                 aria-hidden="true"
               />
@@ -390,27 +411,29 @@ export function InteractiveTV() {
 
           {/* TV Stand */}
           <div className="mx-auto flex flex-col items-center" aria-hidden="true">
-            <div className="h-5 w-16 bg-[#2D3748]" />
-            <div className="h-2.5 w-44 rounded-full bg-[#1A202C]" />
+            <div className="h-3 w-10 bg-[#2D3748] sm:h-4 sm:w-14 lg:h-5 lg:w-16" />
+            <div className="h-2 w-28 rounded-full bg-[#1A202C] sm:w-36 lg:h-2.5 lg:w-44" />
           </div>
-        </div>
 
-        {/* Controls below TV */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
-          <button
-            type="button"
-            onClick={handleReplay}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[#1F3BFF] transition-colors duration-150 hover:bg-[#FFFFFF]"
-          >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            <span>See the fault again</span>
-          </button>
+          {/* Controls below TV */}
+          <div className="mt-1 flex items-center justify-between gap-2 px-1 sm:mt-2">
+            <button
+              type="button"
+              onClick={handleReplay}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold text-[#1F3BFF] transition-colors duration-150 hover:bg-[#FFFFFF] sm:gap-2 sm:px-3 sm:text-sm"
+            >
+              <RotateCcw className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
+              <span>See the fault again</span>
+            </button>
 
-          <p className="text-xs text-[#4A5568]">
-            {showFaultOverlay && activeVisualFault
-              ? "Showing symptom..."
-              : "Picture restored"}
-          </p>
+            <p className="text-xs font-medium text-[#4A5568]">
+              {showFaultOverlay && activeVisualFault
+                ? "Showing symptom..."
+                : isRepairing
+                  ? "Restoring display..."
+                  : "Picture restored"}
+            </p>
+          </div>
         </div>
       </div>
 
@@ -424,7 +447,7 @@ export function InteractiveTV() {
           <div
             role="radiogroup"
             aria-label="What's your TV doing?"
-            className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
+            className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
           >
             {FAULT_OPTIONS.map((option) => {
               const isSelected = selectedFault?.id === option.id;

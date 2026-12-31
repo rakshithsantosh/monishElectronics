@@ -1,4 +1,4 @@
-import { Phone } from "lucide-react";
+import { Phone, Tv } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export function Header() {
@@ -9,9 +9,12 @@ export function Header() {
         <div className="flex min-w-0 flex-col sm:flex-row sm:items-baseline sm:gap-4">
           <a
             href="#top"
-            className="font-heading truncate text-xl font-extrabold tracking-tight text-[#10141C] sm:text-2xl"
+            className="font-heading inline-flex items-center gap-2.5 truncate text-xl font-extrabold tracking-tight text-[#10141C] sm:text-2xl"
           >
-            {siteConfig.businessName}
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#10141C] text-[#FFD23F]">
+              <Tv className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <span className="truncate">{siteConfig.businessName}</span>
           </a>
           {siteConfig.openingHours ? (
             <span className="text-sm text-[#4A5568]">

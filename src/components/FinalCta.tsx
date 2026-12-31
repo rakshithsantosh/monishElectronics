@@ -17,7 +17,7 @@ export function FinalCta() {
               Show us what your TV is doing.
             </h2>
             <p className="mt-2 text-base text-[#4A5568]">
-              Send a quick message or photo on WhatsApp. You approve the price
+              Message us on WhatsApp to book a check-up. You approve the price
               before we start.
             </p>
           </div>

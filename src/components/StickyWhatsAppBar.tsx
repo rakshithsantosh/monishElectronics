@@ -10,10 +10,10 @@ export function StickyWhatsAppBar() {
   const [hidden, setHidden] = useState(true);
 
   useEffect(() => {
-    const heroCta = document.getElementById("hero-whatsapp-cta");
+    const heroSection = document.getElementById("hero-section");
     const finalCta = document.getElementById("final-whatsapp-cta");
 
-    if (!heroCta && !finalCta) {
+    if (!heroSection && !finalCta) {
       return;
     }
 
@@ -30,10 +30,10 @@ export function StickyWhatsAppBar() {
         }
         setHidden(visibleIds.size > 0);
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
 
-    if (heroCta) observer.observe(heroCta);
+    if (heroSection) observer.observe(heroSection);
     if (finalCta) observer.observe(finalCta);
 
     return () => observer.disconnect();

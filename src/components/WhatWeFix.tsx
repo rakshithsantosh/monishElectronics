@@ -54,8 +54,8 @@ export function WhatWeFix() {
       className="border-t border-[#D5DCE6] bg-[#FFFFFF]"
     >
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
             <h2
               id="fix-heading"
               className="font-heading text-2xl font-extrabold text-[#10141C] sm:text-3xl"
@@ -66,49 +66,47 @@ export function WhatWeFix() {
               LED and LCD television repairs, from power faults to display
               issues.
             </p>
-
-            <ul className="mt-6 divide-y divide-[#D5DCE6] border-y border-[#D5DCE6]">
-              {REPAIR_ITEMS.map(({ name, detail, Icon }) => (
-                <li
-                  key={name}
-                  className="flex items-start gap-3.5 py-3.5 sm:items-center"
-                >
-                  <Icon
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#1F3BFF] sm:mt-0"
-                    aria-hidden="true"
-                  />
-                  <p className="text-base text-[#4A5568]">
-                    <strong className="font-bold text-[#10141C]">
-                      {name}:
-                    </strong>{" "}
-                    {detail}
-                  </p>
-                </li>
-              ))}
-            </ul>
           </div>
+        </div>
 
-          <div className="lg:col-span-5">
-            <div className="rounded-xl border border-[#D5DCE6] bg-[#EEF1F5] p-6">
-              <h3 className="font-heading text-lg font-bold text-[#10141C]">
-                Brands we work on
-              </h3>
-              {siteConfig.brandsRepaired &&
-              siteConfig.brandsRepaired.length > 0 ? (
-                <p className="mt-3 text-base leading-relaxed text-[#10141C]">
-                  {siteConfig.brandsRepaired.join(", ")}.
-                </p>
-              ) : (
-                <p className="mt-3 text-base leading-relaxed text-[#10141C]">
-                  We repair LED and LCD TVs across all major brands. Send your
-                  TV model number on WhatsApp to confirm part availability.
-                </p>
-              )}
-              <p className="mt-4 border-t border-[#D5DCE6] pt-3 text-xs text-[#4A5568]">
-                {siteConfig.brandDisclaimer}
+        <ul className="mt-6 grid gap-x-8 border-t border-[#D5DCE6] sm:grid-cols-2">
+          {REPAIR_ITEMS.map(({ name, detail, Icon }) => (
+            <li
+              key={name}
+              className="flex items-start gap-3.5 border-b border-[#D5DCE6] py-4"
+            >
+              <Icon
+                className="mt-0.5 h-5 w-5 shrink-0 text-[#1F3BFF]"
+                aria-hidden="true"
+              />
+              <p className="text-base text-[#4A5568]">
+                <strong className="font-bold text-[#10141C]">{name}:</strong>{" "}
+                {detail}
               </p>
-            </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-8 rounded-xl border border-[#D5DCE6] bg-[#EEF1F5] p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <div>
+            <h3 className="font-heading text-base font-bold text-[#10141C]">
+              Brands we work on
+            </h3>
+            {siteConfig.brandsRepaired &&
+            siteConfig.brandsRepaired.length > 0 ? (
+              <p className="mt-1 text-base text-[#10141C]">
+                {siteConfig.brandsRepaired.join(", ")}.
+              </p>
+            ) : (
+              <p className="mt-1 text-base text-[#10141C]">
+                We repair LED and LCD TVs across all major brands. Message us
+                your TV model number on WhatsApp to confirm part availability.
+              </p>
+            )}
           </div>
+          <p className="mt-3 shrink-0 text-xs text-[#4A5568] sm:mt-0 sm:max-w-xs sm:text-right">
+            {siteConfig.brandDisclaimer}
+          </p>
         </div>
       </div>
     </section>
