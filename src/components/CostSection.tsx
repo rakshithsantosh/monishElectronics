@@ -24,7 +24,7 @@ export function CostSection() {
             </p>
             <p className="mt-3 text-base text-[#4A5568]">
               {siteConfig.visitFee
-                ? `Visit and check-up: ${siteConfig.visitFee}. `
+                ? `Inspection charge: ${siteConfig.visitFee}. `
                 : null}
               We inspect your TV, explain the fault in plain words, and give you
               the exact repair cost upfront. If you decide not to go ahead, we

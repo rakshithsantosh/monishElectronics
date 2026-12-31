@@ -67,17 +67,14 @@ export const siteConfig: SiteConfig = {
   phoneNumber: "919008506504",
   phoneDisplay: "+91 90085 06504",
   city: "Bangalore",
-  address: "#51, R K Utt Layout, K G Nagar Main Road, Bangalore 560019",
+  address: "#51, R K Mutt Layout, K G Nagar Main Road, Bangalore 560019",
   // Optional / pending details: leave undefined until confirmed so nothing is invented
   googleMapsUrl: undefined,
   openingHours: undefined,
   yearsInBusiness: undefined,
   serviceMode: "both",
-  warranty: {
-    duration: "1 year",
-    coverage: undefined,
-  },
-  visitFee: undefined,
+  warranty: undefined,
+  visitFee: "Rs 200",
   priceRanges: undefined,
   brandsRepaired: undefined,
   tvBrandOptions: [
