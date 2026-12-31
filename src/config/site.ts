@@ -69,7 +69,7 @@ export const siteConfig: SiteConfig = {
   city: "Bangalore",
   address: "#51, R K Mutt Layout, K G Nagar Main Road, Bangalore 560019",
   // Optional / pending details: leave undefined until confirmed so nothing is invented
-  googleMapsUrl: undefined,
+  googleMapsUrl: "https://maps.app.goo.gl/ruFWiME9J1wUQfa79?g_st=aw",
   openingHours: undefined,
   yearsInBusiness: undefined,
   serviceMode: "both",
